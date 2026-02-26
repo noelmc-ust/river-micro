@@ -1,0 +1,91 @@
+:root {
+  --bg: #050505;
+  --surface: #111111;
+  --surface-2: #1a1a1a;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #ffffff;
+  --muted: #a0a0a0;
+  --gold: #d4af37;
+  --gold-hover: #f1c40f;
+  --accent: #c5a059;
+  --success: #10b981;
+  --error: #ef4444;
+  --radius: 12px;
+  --glass: rgba(255, 255, 255, 0.03);
+  --blur: blur(12px);
+}
+
+* { box-sizing: border-box; transition: all 0.2s ease-in-out; }
+
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.6; -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+/* Modern Navbar */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(5, 5, 5, 0.8); backdrop-filter: var(--blur);
+  border-bottom: 1px solid var(--border); padding: 1rem 0;
+}
+
+.brand { 
+  font-size: 1.8rem; font-weight: 800; letter-spacing: -1px; 
+  background: linear-gradient(to right, #fff, var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.card {
+  background: var(--glass); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  backdrop-filter: var(--blur);
+}
+.card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+/* Buttons */
+.btn {
+  background: var(--gold); color: #000; border: none;
+  padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: 600;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+}
+.btn:hover { background: var(--gold-hover); transform: scale(1.02); }
+.btn.ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+
+/* Forms */
+.form {
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 2.5rem; border-radius: var(--radius); width: 100%;
+}
+.input {
+  background: #000; border: 1px solid var(--border); color: #fff;
+  padding: 0.8rem; border-radius: 6px; width: 100%; margin-top: 0.4rem;
+}
+.input:focus { border-color: var(--gold); outline: none; }
+
+/* Grid Layouts */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+
+/* Add this to your existing globals.css */
+.badge {
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--gold);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-block;
+}
+
+.pad { padding: 1.5rem; }
+
+.nav-link {
+  color: var(--text);
+  opacity: 0.8;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.nav-link:hover { opacity: 1; color: var(--gold); }

@@ -1,0 +1,5 @@
+/frontend/.next
+/frontend/node_modules
+/services/admin-service/node_modules
+/services/auth-service/node_modules
+/services/shop-service/node_modules
